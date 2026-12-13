@@ -92,7 +92,9 @@ src/index/       FAISS build + search, stock set
 src/rerank/      MMR and the availability pipeline   <- the contribution
 src/baselines/   item-based CF (content-only = index at alpha 0/1)
 src/eval/        metrics, session simulation
-app/             Streamlit demo
+app/             Streamlit demo (fallback)
+api/             demo shop API: FastAPI over Stage C (D19)
+web/             demo shop front end: Next.js (D19); ./run_demo.sh starts both
 scripts/         CLI entry points (encode, evaluate)
 tests/           pytest
 docs/            decisions, future work, experiment log
@@ -127,14 +129,13 @@ fixtures in `tests/conftest.py`.
 
 - Read `docs/DECISIONS.md` before proposing an architectural change. If a
   decision there is being revisited, say so explicitly and update the file.
-- Prefer small diffs. One module at a time. Four people are working in parallel
-  across module boundaries.
+- Prefer small diffs. One module at a time.
 - When you finish something measurable, append a row to
   `docs/EXPERIMENTS.md`. Unlogged results are lost results.
 - If a design choice has a trade-off, state it in the response. Do not silently
-  pick. The team has to defend these choices in a viva.
+  pick. These choices are defended in the viva.
 - Do not add dependencies without saying why. Every added package is something
-  a teammate has to install on a laptop that may be fragile.
+  has to run cleanly on a standard laptop.
 
 ## Deliverables calendar
 
