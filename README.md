@@ -47,20 +47,16 @@ only correct behaviour when every item is a real physical object.
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pytest                      # 67 tests, no downloads needed
+pytest                      # 189 tests, no downloads needed
 ```
 
-The logic modules (`src/rerank/`, `src/eval/`, `src/encoders/fusion.py`,
-`src/index/stock.py`) are implemented and tested. The model-dependent modules
-are stubs with TODOs. See `docs/WORKPLAN.md` for who owns what.
-
-Once the encoder and index are implemented:
+Once the encoder and index are built:
 
 ```bash
 # dataset: see docs/DATA.md (manual download into data/raw)
 python scripts/encode_catalogue.py   # image + text embeddings, cached
 python scripts/run_experiments.py    # metrics table into docs/EXPERIMENTS.md
-streamlit run app/main.py            # demo
+./run_demo.sh                        # Next.js + FastAPI demo shop (or: streamlit run app/main.py)
 ```
 
 ## Constraints we hold ourselves to
@@ -88,6 +84,6 @@ Coverage leads because an item never shown is an item never sold.
 
 - `CLAUDE.md` — working agreement for Claude Code
 - `docs/DECISIONS.md` — what we chose and why, with rejected alternatives
-- `docs/WORKPLAN.md` — module ownership and the build order
+- `docs/WORKPLAN.md` — module contracts and build order
 - `docs/EXPERIMENTS.md` — results log, written as we go
 - `docs/FUTURE_WORK.md` — deliberately out of scope
